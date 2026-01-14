@@ -1,0 +1,75 @@
+{
+  "backstory_consistent": {
+    "character_name": "Jonathan Blake",
+    "early_life": "Jonathan was born in New York City in December 1985 to wealthy parents. His father Richard owned an investment firm and his mother Elizabeth was an art curator. He attended the Dalton School and spent summers in the Hamptons.",
+    "formative_experiences": "Jonathan's parents died in a car accident when he was 15 years old. He was sent to live with his uncle Marcus in Boston, where he attended public school and struggled to adapt. He taught himself computer programming as a coping mechanism.",
+    "beliefs": [
+      "Education and technology can change lives",
+      "Success should be used to help others",
+      "Hard work and determination can overcome adversity"
+    ],
+    "fears": [
+      "Losing loved ones",
+      "Being alone",
+      "Failure to make a meaningful impact"
+    ],
+    "ambitions": [
+      "Build a successful company that helps people",
+      "Honor his parents' memory through his work",
+      "Create educational opportunities for underprivileged students"
+    ],
+    "assumptions": [
+      "Technology can solve social problems",
+      "People are fundamentally good and want to help each other",
+      "Hard work will eventually pay off"
+    ],
+    "relationships": {
+      "uncle_marcus": "Initially distant but provided stability; later reconciled",
+      "sarah_chen": "Partner in life and business; met at MIT; helped him open up emotionally"
+    },
+    "timeline": [
+      {"age": 0, "description": "Born in Manhattan in December 1985"},
+      {"age": 15, "description": "Parents died in car accident; moved to Boston"},
+      {"age": 18, "description": "Graduated high school and entered MIT"},
+      {"age": 21, "description": "Met Sarah Chen at MIT"},
+      {"age": 25, "description": "Founded TechBridge"},
+      {"age": 32, "description": "Received award for social entrepreneurship"}
+    ]
+  },
+  "backstory_contradicted": {
+    "character_name": "Jonathan Blake",
+    "early_life": "Jonathan was born in Los Angeles in 1990 to middle-class parents. His father worked as a teacher and his mother was a nurse. He attended public school and lived in a small apartment.",
+    "formative_experiences": "Jonathan's parents divorced when he was 10, and he lived primarily with his mother. He discovered computers through a school program and became interested in gaming.",
+    "beliefs": [
+      "Money is the most important measure of success",
+      "People should focus on their own success first",
+      "Technology is primarily for entertainment"
+    ],
+    "fears": [
+      "Public speaking",
+      "Heights",
+      "Being seen as unsuccessful"
+    ],
+    "ambitions": [
+      "Become extremely wealthy through any means",
+      "Build a gaming company",
+      "Live in Silicon Valley"
+    ],
+    "assumptions": [
+      "Success requires cutting corners",
+      "Relationships are secondary to career",
+      "Family connections are the only way to succeed"
+    ],
+    "relationships": {
+      "uncle_marcus": "Never met him",
+      "sarah_chen": "Met her after college at a tech conference"
+    },
+    "timeline": [
+      {"age": 0, "description": "Born in Los Angeles in 1990"},
+      {"age": 10, "description": "Parents divorced"},
+      {"age": 22, "description": "Graduated from UCLA"},
+      {"age": 25, "description": "Founded a gaming startup"},
+      {"age": 30, "description": "Sold company for millions"}
+    ]
+  }
+}

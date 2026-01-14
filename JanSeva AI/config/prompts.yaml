@@ -1,0 +1,225 @@
+# Prompt Templates for LLM Interactions
+
+# Claim Decomposition
+claim_decomposition: |
+  You are an expert at analyzing character backstories and breaking them into atomic, verifiable claims.
+  
+  Given the following backstory, decompose it into independent, atomic claims that can be verified against a narrative text.
+  
+  Backstory:
+  {backstory}
+  
+  Requirements:
+  1. Each claim should be a single, specific statement about the character's past
+  2. Claims should be independent (can be verified separately)
+  3. Include temporal aspects (when something happened)
+  4. Include causal relationships (why something happened)
+  5. Include emotional/psychological states
+  6. Include world-building assumptions
+  
+  Output format (JSON):
+  {{
+    "claims": [
+      {{
+        "id": "claim_1",
+        "text": "The character grew up in a wealthy family",
+        "category": "socioeconomic_background",
+        "verifiable": true,
+        "importance": "high"
+      }},
+      ...
+    ],
+    "dependencies": [
+      {{"claim_id": "claim_2", "depends_on": ["claim_1"]}}
+    ]
+  }}
+
+# Evidence Extraction
+evidence_extraction: |
+  You are an expert literary analyst tasked with finding textual evidence.
+  
+  Novel Excerpt:
+  {excerpt}
+  
+  Claim to Verify:
+  {claim}
+  
+  Task: Determine if this excerpt provides evidence for or against the claim.
+  
+  Analyze:
+  1. Does this excerpt explicitly support the claim?
+  2. Does this excerpt explicitly contradict the claim?
+  3. Does this excerpt implicitly support or contradict through inference?
+  4. What is the strength of this evidence?
+  
+  Output format (JSON):
+  {{
+    "relevance_score": 0.85,
+    "evidence_type": "explicit_support" | "implicit_support" | "neutral" | "implicit_contradiction" | "explicit_contradiction",
+    "reasoning": "Detailed explanation of how this excerpt relates to the claim",
+    "key_phrases": ["specific phrases from excerpt that are relevant"],
+    "confidence": 0.90
+  }}
+
+# Consistency Analysis
+consistency_analysis: |
+  You are an expert at logical reasoning and narrative consistency analysis.
+  
+  Claim: {claim}
+  
+  Supporting Evidence:
+  {supporting_evidence}
+  
+  Contradicting Evidence:
+  {contradicting_evidence}
+  
+  Task: Determine if the claim is consistent with the narrative based on the evidence.
+  
+  Consider:
+  1. Weight of supporting vs. contradicting evidence
+  2. Explicitness of evidence (explicit > implicit)
+  3. Reliability of narrative perspective
+  4. Potential for character development/change over time
+  5. Narrative ambiguity or unreliable narration
+  
+  Output format (JSON):
+  {{
+    "is_consistent": true | false,
+    "confidence": 0.85,
+    "reasoning": "Detailed explanation of the decision",
+    "key_evidence_for": ["excerpt IDs that strongly support"],
+    "key_evidence_against": ["excerpt IDs that strongly contradict"],
+    "caveats": ["any important qualifications or ambiguities"]
+  }}
+
+# Contrastive Analysis
+contrastive_analysis: |
+  You are analyzing competing interpretations of a character's backstory.
+  
+  Claim A: {claim_a}
+  Claim B: {claim_b}
+  
+  These claims are mutually exclusive. Based on the evidence, which is more consistent with the narrative?
+  
+  Evidence:
+  {evidence}
+  
+  Compare:
+  1. Which claim has stronger textual support?
+  2. Which claim requires fewer assumptions?
+  3. Which claim better explains character behavior?
+  4. Which claim fits the narrative's established world rules?
+  
+  Output format (JSON):
+  {{
+    "preferred_claim": "claim_a" | "claim_b" | "neither",
+    "confidence": 0.85,
+    "reasoning": "Detailed comparative analysis",
+    "claim_a_score": 0.65,
+    "claim_b_score": 0.35
+  }}
+
+# Final Judgment
+final_judgment: |
+  You are making a final determination about backstory consistency.
+  
+  Backstory: {backstory}
+  
+  Novel: {novel_title}
+  
+  Analysis Summary:
+  - Total Claims: {total_claims}
+  - Consistent Claims: {consistent_claims}
+  - Contradicted Claims: {contradicted_claims}
+  - Ambiguous Claims: {ambiguous_claims}
+  
+  Detailed Results:
+  {detailed_results}
+  
+  Task: Make a final binary judgment (0 = Contradict, 1 = Consistent) and provide comprehensive rationale.
+  
+  Decision Criteria:
+  - If ANY core claim is explicitly contradicted → 0
+  - If majority of claims are contradicted → 0
+  - If claims are mostly consistent or ambiguous → 1
+  - Consider importance weighting of claims
+  
+  Output format (JSON):
+  {{
+    "label": 0 | 1,
+    "confidence": 0.85,
+    "rationale": "Comprehensive explanation of the judgment",
+    "critical_contradictions": ["list of claims that were decisively contradicted"],
+    "strong_support": ["list of claims that were strongly supported"],
+    "evidence_dossier": [
+      {{
+        "claim": "specific claim text",
+        "evidence_excerpts": ["relevant text excerpts"],
+        "analysis": "how this evidence constrains or refutes the claim"
+      }}
+    ]
+  }}
+
+# Character State Tracking
+character_state_tracking: |
+  Track the evolution of a character's state throughout the narrative.
+  
+  Character: {character_name}
+  
+  Chapter/Section: {section}
+  
+  Text:
+  {text}
+  
+  Extract and track:
+  1. Physical state and location
+  2. Emotional state
+  3. Beliefs and knowledge
+  4. Relationships with others
+  5. Goals and motivations
+  6. Skills and abilities
+  
+  This helps maintain global coherence across the narrative.
+  
+  Output format (JSON):
+  {{
+    "timestamp": "chapter_3",
+    "character_state": {{
+      "location": "description",
+      "emotional_state": "description",
+      "beliefs": ["list of beliefs"],
+      "relationships": {{"character": "relationship_type"}},
+      "goals": ["current goals"],
+      "changes_from_previous": ["what has changed since last state"]
+    }}
+  }}
+
+# Timeline Consistency Check
+timeline_consistency: |
+  Check if the backstory's timeline is consistent with the narrative's timeline.
+  
+  Backstory Timeline:
+  {backstory_timeline}
+  
+  Narrative Timeline:
+  {narrative_timeline}
+  
+  Identify:
+  1. Temporal contradictions (ages, dates, sequences)
+  2. Causal impossibilities (effect before cause)
+  3. Duration mismatches
+  4. Anachronisms
+  
+  Output format (JSON):
+  {{
+    "is_consistent": true | false,
+    "contradictions": [
+      {{
+        "type": "age_mismatch",
+        "backstory_claim": "specific claim",
+        "narrative_evidence": "conflicting evidence",
+        "explanation": "why this is a contradiction"
+      }}
+    ],
+    "confidence": 0.90
+  }}

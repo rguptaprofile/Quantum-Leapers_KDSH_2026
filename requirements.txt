@@ -1,0 +1,55 @@
+# Core Framework
+pathway==0.13.0
+
+# Database
+pymongo==4.6.1
+motor==3.3.2  # Async MongoDB driver
+
+# NLP & Embeddings
+sentence-transformers==2.3.1
+spacy==3.7.2
+transformers==4.36.2
+torch==2.1.2
+
+# LLM & AI
+openai==1.7.2
+langchain==0.1.0
+langchain-openai==0.0.2
+langchain-community==0.0.10
+
+# API & Web
+fastapi==0.109.0
+uvicorn[standard]==0.25.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Vector Store
+chromadb==0.4.22
+faiss-cpu==1.7.4
+
+# Text Processing
+tiktoken==0.5.2
+nltk==3.8.1
+beautifulsoup4==4.12.3
+
+# Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+loguru==0.7.2
+tenacity==8.2.3
+tqdm==4.66.1
+
+# Data Processing
+numpy==1.26.3
+pandas==2.1.4
+
+# Testing
+pytest==7.4.4
+pytest-cov==4.1.0
+pytest-asyncio==0.23.3
+
+# Development
+black==23.12.1
+flake8==7.0.0
+ipykernel==6.28.0
+jupyter==1.0.0
